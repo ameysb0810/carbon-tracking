@@ -1,0 +1,132 @@
+{% extends 'tracker/base.html' %}
+
+{% block title %}Settings - Carbon Tracker{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1><i class="fas fa-cog"></i> Settings</h1>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-home"></i> Household Settings</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="{{ form.name.id_for_label }}" class="form-label">{{ form.name.label }}</label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                                <div class="invalid-feedback d-block">{{ form.name.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.region.id_for_label }}" class="form-label">{{ form.region.label }}</label>
+                            {{ form.region }}
+                            <small class="form-text text-muted d-block mt-2">
+                                <i class="fas fa-info-circle"></i> Your region determines the emission factor used to calculate CO2 emissions.
+                            </small>
+                            {% if form.region.errors %}
+                                <div class="invalid-feedback d-block">{{ form.region.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="alert alert-info">
+                            <strong><i class="fas fa-lightbulb"></i> Current Emission Factor:</strong>
+                            <br>
+                            {{ household.emission_factor }} kg CO2/kWh ({{ household.get_region_display }})
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100">
+                            <i class="fas fa-save"></i> Save Settings
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-download"></i> Data & Export</h5>
+                </div>
+                <div class="card-body">
+                    <h6>Export Your Data</h6>
+                    <p class="text-muted">Download all your usage logs and emission data as a CSV file for analysis or backup.</p>
+                    <a href="{% url 'export_data' %}" class="btn btn-warning btn-lg w-100 mb-3">
+                        <i class="fas fa-download"></i> Export as CSV
+                    </a>
+
+                    <hr>
+
+                    <h6>Emission Factors by Region</h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Region</th>
+                                    <th>Emission Factor</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>United States</td>
+                                    <td>0.92 kg CO2/kWh</td>
+                                </tr>
+                                <tr>
+                                    <td>United Kingdom</td>
+                                    <td>0.48 kg CO2/kWh</td>
+                                </tr>
+                                <tr>
+                                    <td>European Union</td>
+                                    <td>0.42 kg CO2/kWh</td>
+                                </tr>
+                                <tr>
+                                    <td>India</td>
+                                    <td>0.73 kg CO2/kWh</td>
+                                </tr>
+                                <tr>
+                                    <td>Asia (Other)</td>
+                                    <td>0.65 kg CO2/kWh</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <small class="text-muted"><i class="fas fa-info-circle"></i> Emission factors vary by region based on energy sources.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-graduation-cap"></i> How Carbon Emissions Are Calculated</h5>
+                </div>
+                <div class="card-body">
+                    <p>We use the following formula to calculate your household's carbon emissions:</p>
+                    <div class="alert alert-light border">
+                        <code>
+                            Carbon Emissions (kg CO2) = <br>
+                            (Appliance Power Rating in kW) × (Usage Hours) × (Emission Factor for Your Region)
+                        </code>
+                    </div>
+                    <p class="mb-0"><strong>Example:</strong> A 1500W washing machine running for 2 hours in India produces:</p>
+                    <p class="alert alert-success mb-3">
+                        (1.5 kW) × (2 hours) × (0.73 kg CO2/kWh) = <strong>2.19 kg CO2</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

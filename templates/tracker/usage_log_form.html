@@ -1,0 +1,60 @@
+{% extends 'tracker/base.html' %}
+
+{% block title %}{% if edit %}Edit{% else %}Log{% endif %} Usage - Carbon Tracker{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h4 class="mb-0">
+                        <i class="fas fa-plus-circle"></i>
+                        {% if edit %}Edit Usage Log{% else %}Log Appliance Usage{% endif %}
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="{{ form.appliance.id_for_label }}" class="form-label">{{ form.appliance.label }}</label>
+                            {{ form.appliance }}
+                            {% if form.appliance.errors %}
+                                <div class="invalid-feedback d-block">{{ form.appliance.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.usage_date.id_for_label }}" class="form-label">{{ form.usage_date.label }}</label>
+                            {{ form.usage_date }}
+                            {% if form.usage_date.errors %}
+                                <div class="invalid-feedback d-block">{{ form.usage_date.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.usage_hours.id_for_label }}" class="form-label">{{ form.usage_hours.label }}</label>
+                            {{ form.usage_hours }}
+                            {% if form.usage_hours.errors %}
+                                <div class="invalid-feedback d-block">{{ form.usage_hours.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="alert alert-info small">
+                            <i class="fas fa-lightbulb"></i> Enter the number of hours the appliance was used. For example, if a washing machine ran for 2 hours and 30 minutes, enter 2.5.
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-save"></i> {% if edit %}Update{% else %}Log{% endif %} Usage
+                            </button>
+                            <a href="{% url 'usage_logs_list' %}" class="btn btn-outline-secondary btn-lg">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
